@@ -17,7 +17,10 @@
 
 ## 環境安裝
 
+需求：**Python >= 3.12**（對應 `requirements.txt` 中的 `numpy==2.5.5` 與 `scipy==1.18.1`）。
+
 ```bash
+python --version   # 確認 >= 3.12
 pip install -r requirements.txt
 ```
 
@@ -43,6 +46,8 @@ python recalculate.py
   - `Q`：中止測量
 - 測完後終端機會印出你的 `personal_delta` 陣列，可將其貼回 `recalculate.py` 的 `SAVED_PERSONAL_DELTA` 保存。
 
+> ⚠️ **聽力安全**：開始前請先將系統音量調到最低，再緩慢提高到「剛剛好隱約聽見」即可；若感到任何不適、耳鳴或疼痛，請立即按 `Q` 中止並休息。播放內容為 **12 個關鍵頻率（500 Hz – 12 kHz）的立體聲 warble tone（顫音，左右耳同訊號）**，匯出的個人補償量亦會夾限在 **±3.5 dB** 以內，以避免過度補償。
+
 ### 步驟 3：檢視輸出結果（個人化 DF 補償曲線）
 程式會同時產出以下檔案：
 
@@ -51,6 +56,11 @@ python recalculate.py
    - `iem_df_target_final.txt`：入耳式用（額外加入 `3 kHz -2.0 dB` Pinna Offset 與 `IEM_BASS_SHELF_DB = 4.5 dB` 低頻體感補償，避免入耳式因缺少頭骨震動體感而顯得單薄）。
 2. **127 段 GraphicEQ（支援 Wavelet / Equalizer APO）**
    - `overear_profile_eq_final.txt` / `iem_profile_eq_final.txt`（僅包含個人補償與聽感修正，不含 DF 基準）。
+
+> ⚠️ **Target 曲線與 GraphicEQ 二選一，請勿同時套用**
+> `*_df_target_final.txt`（給 Squiglink / AutoEQ 的 Custom Target）與 `*_profile_eq_final.txt`（直接套用的 127 段 GraphicEQ）是**互斥的兩種套用方式**：前者還需經 AutoEQ 產生最終 EQ，後者則是成品。若兩者同時開啟，`-0.8 dB/Oct` 自然聽感傾斜與 IEM 低頻 shelf 會被**重複計算**，造成過度補償。
+
+> 🔧 **Equalizer APO 前級餘裕（Preamp）**：`iem_profile_eq_final.txt` 在 20 Hz 附近的最大提升約 **+9 dB**。使用 Equalizer APO 時，請在設定最前方加上 `Preamp: -9 dB`（或將整體增益下修約 9 dB），以免數位削波（clipping）；Wavelet 會自行處理前級餘裕，無需手動設定。
 
 > 如需微調入耳式的低頻厚度，可修改 `recalculate.py` 中的 `IEM_BASS_SHELF_DB`（預設 `4.5` dB）與 `IEM_BASS_CORNER_HZ`（預設 `140.0` Hz）後重新執行選項 `[1]` 匯出。
 
