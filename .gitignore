@@ -224,3 +224,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 本專案產生的輸出檔（可執行 recalculate.py 重新產生，不需納入版控）
+overear_profile_eq_final.txt
+iem_profile_eq_final.txt
+overear_df_target_final.txt
+iem_df_target_final.txt
